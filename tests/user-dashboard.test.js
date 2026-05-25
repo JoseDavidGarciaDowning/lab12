@@ -5,11 +5,6 @@ beforeAll(async () => {
   await import("../src/components/user-dashboard.js");
   await import("../src/components/user-card.js");
   await import("../src/components/warning-badge.js");
-  // weather-time hace fetch en connectedCallback — lo mockeamos defensivamente
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(() => Promise.reject(Object.assign(new Error("noop"), { name: "AbortError" }))),
-  );
   await import("../src/components/weather-time.js");
 });
 
@@ -29,8 +24,11 @@ const greetFrom = (userCard) => {
   btn.click();
 };
 
-afterEach(() => {
+afterEach(async () => {
   document.body.innerHTML = "";
+  // weather-time hace fetch real al montarse → drenamos tareas pendientes
+  // antes del teardown para evitar ruido de DOMException [AbortError].
+  await window.happyDOM?.waitUntilComplete();
 });
 
 describe("user-dashboard", () => {

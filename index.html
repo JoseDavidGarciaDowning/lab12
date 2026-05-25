@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 12 — Web Components</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="./src/main.js"></script>
+    <style>
+      body {
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        background: #f0e8f0;
+        margin: 0;
+        font-family: system-ui, sans-serif;
+      }
+
+      :not(:defined) {
+        visibility: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <user-dashboard>
+      <user-card slot="card" name="Alonso" role="Profesor"></user-card>
+      <weather-time slot="weather"></weather-time>
+      <warning-badge slot="badge" pulsing>Sesión por expirar</warning-badge>
+    </user-dashboard>
+  </body>
+</html>

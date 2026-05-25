@@ -1,0 +1,8 @@
+.atl
+.agents
+AGENTS.md
+skills-lock.json
+node_modules
+.claude
+coverage
+mock-test.md

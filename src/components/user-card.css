@@ -1,0 +1,55 @@
+:host {
+  display: inline-flex;
+  border-radius: 0.75rem;
+  padding: 1rem 1.5rem;
+  background: #1a1a2e;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+img {
+  --size: 64px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: white;
+}
+
+p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+button {
+  margin-top: 0.75rem;
+  padding: 0.4rem 1rem;
+  background: indigo;
+  color: white;
+  border: none;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #5a0f9e;
+}

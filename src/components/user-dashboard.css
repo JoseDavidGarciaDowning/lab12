@@ -1,0 +1,27 @@
+:host {
+  display: block;
+  padding: 1.5rem;
+  background: #c9adb7;
+  border-radius: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "card weather"
+    "badge badge";
+  gap: 1rem;
+}
+
+.area-card {
+  grid-area: card;
+}
+
+.area-weather {
+  grid-area: weather;
+}
+
+.area-badge {
+  grid-area: badge;
+}
